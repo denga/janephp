@@ -25,8 +25,7 @@ class TestFormFileParameters extends \Jane\Component\OpenApi3\Tests\Expected\Run
         if ($this->body instanceof \Jane\Component\OpenApi3\Tests\Expected\Model\TestFormFilePostBody) {
             $bodyBuilder = new \Http\Message\MultipartStream\MultipartStreamBuilder($streamFactory);
             $formParameters = $serializer->normalize($this->body, 'json');
-            foreach ($formParameters as $key => $value) {
-                $value = is_int($value) ? (string) $value : $value;
+            foreach ($this->flattenMultipartFormParameters($formParameters) as $key => $value) {
                 $bodyBuilder->addResource($key, $value);
             }
             return [['Content-Type' => ['multipart/form-data; boundary="' . ($bodyBuilder->getBoundary() . '"')]], $bodyBuilder->build()];

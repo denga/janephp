@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- [OpenApi] [GH#738](https://github.com/janephp/janephp/pull/738) Fix multipart body float, array and boolean types
 
 ## [7.10.4] - 2026-01-26
 ### Added
